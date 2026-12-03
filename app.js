@@ -1,6 +1,12 @@
 const USUARIO_CAJA = "cafelajota_janfred";
 const CLAVE_CAJA = "Jota1312";
 
+const calcularTotalPedido = (precio, cantidad) => {
+  return precio * cantidad;
+};
+const calcularVuelto = (pagoCliente, totalPedido) => {
+  return pagoCliente - totalPedido;
+};
 function abrirTurnoCaja() {
   let intentos = 0;
   let accesoConcedido = false;
@@ -27,4 +33,3 @@ function abrirTurnoCaja() {
   }
 
 }
-console.log(abrirTurnoCaja());
