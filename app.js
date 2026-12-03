@@ -25,35 +25,49 @@ function abrirTurnoCaja() {
       );
     }
   }
-    if (accesoConcedido) {
+  if (accesoConcedido) {
     return true;
   } else {
-    console.log("Caja bloqueada. Agotaste los 3 intentos. Comunícate con el administrador de Café La Jota.");
+    console.log(
+      "Caja bloqueada. Agotaste los 3 intentos. Comunícate con el administrador de Café La Jota.",
+    );
     return false;
   }
-
 }
 
-function atenderCaja (){
+function atenderCaja() {
   let opcion;
   let totalVendido = 0;
   do {
-    opcion = prompt("Caja Café La Jota \n1. Registrar venta \n2. Cobrar y calcular vuelto \n3. Ver total vendido \n4. Cerrar caja ")
-    switch(opcion){
+    opcion = prompt(
+      "Caja Café La Jota \n1. Registrar venta \n2. Cobrar y calcular vuelto \n3. Ver total vendido \n4. Cerrar caja ",
+    );
+    switch (opcion) {
       case "1":
-        console.log("Registrar venta");
-      break;
+        const precioProducto = Number(prompt("Ingresa el precio del producto"));
+        const cantidadProducto = Number(
+          prompt("Ingresa la cantidad de productos"),
+        );
+        const totalVenta = calcularTotalPedido(
+          precioProducto,
+          cantidadProducto,
+        );
+        totalVendido = totalVendido + totalVenta;
+        console.log(
+          `Venta registrada: $${totalVenta}. Total vendido en el turno: $${totalVendido}`,
+        );
+        break;
       case "2":
         console.log("Cobrar y calcular vuelto");
-      break;
+        break;
       case "3":
         console.log("Ver total vendido");
-      break;
+        break;
       case "4":
         console.log("Cerrar caja");
-      break;
+        break;
       default:
-        console.log(Opción);
+        console.log("Opción no válida");
     }
   } while (opcion !== "4");
 }
