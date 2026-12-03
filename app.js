@@ -1,0 +1,30 @@
+const USUARIO_CAJA = "cafelajota_janfred";
+const CLAVE_CAJA = "Jota1312";
+
+function abrirTurnoCaja() {
+  let intentos = 0;
+  let accesoConcedido = false;
+  while (intentos < 3 && !accesoConcedido) {
+    let usuarioIngresado = prompt("Ingresar Usuario");
+    let claveIngresada = prompt("Ingresa Clave");
+    intentos++;
+    if (USUARIO_CAJA === usuarioIngresado && CLAVE_CAJA === claveIngresada) {
+      accesoConcedido = true;
+      console.log(
+        "Hola Janfred, Café La Jota te da la Bienvenida, Tu caja se encuentra abierta y lista para iniciar con toda la moral!",
+      );
+    } else {
+      console.log(
+        `Usuario o clave incorrectos. Te quedan ${3 - intentos} intentos.`,
+      );
+    }
+  }
+    if (accesoConcedido) {
+    return true;
+  } else {
+    console.log("Caja bloqueada. Agotaste los 3 intentos. Comunícate con el administrador de Café La Jota.");
+    return false;
+  }
+
+}
+console.log(abrirTurnoCaja());
