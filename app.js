@@ -33,3 +33,10 @@ function abrirTurnoCaja() {
   }
 
 }
+
+function atenderCaja (){
+  let opcion;
+  do {
+    opcion = prompt("Caja Café La Jota \n1. Registrar venta \n2. Cobrar y calcular vuelto \n3. Ver total vendido \n4. Cerrar caja ")
+  } while (opcion !== "4");
+}
