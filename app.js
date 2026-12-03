@@ -43,7 +43,7 @@ function atenderCaja() {
       "Caja Café La Jota \n1. Registrar venta \n2. Cobrar y calcular vuelto \n3. Ver total vendido \n4. Cerrar caja ",
     );
     switch (opcion) {
-      case "1":
+      case "1": {
         const precioProducto = Number(prompt("Ingresa el precio del producto"));
         const cantidadProducto = Number(
           prompt("Ingresa la cantidad de productos"),
@@ -57,18 +57,39 @@ function atenderCaja() {
           `Venta registrada: $${totalVenta}. Total vendido en el turno: $${totalVendido}`,
         );
         break;
-      case "2":
-        console.log("Cobrar y calcular vuelto");
+      }
+      case "2": {
+        const totalCobrar = Number(prompt("Ingresa el valor total a cobrar"));
+        const pagoCliente = Number(prompt("¿Con cuánto paga el cliente?"));
+        const vuelto = calcularVuelto(pagoCliente, totalCobrar);
+
+        if (pagoCliente < totalCobrar) {
+          console.log(
+            `Pago insuficiente. Faltan $${totalCobrar - pagoCliente}.`,
+          );
+        } else {
+          console.log(`Vuelto a entregar: $${vuelto}`);
+        }
         break;
+      }
       case "3":
-        console.log("Ver total vendido");
+        console.log(`Total vendido en el turno: $${totalVendido}`);
         break;
       case "4":
-        console.log("Cerrar caja");
+        console.log(
+          `Caja cerrada. Total del turno: $${totalVendido}. ¡Gracias por tu jornada en Café La Jota!`,
+        );
         break;
       default:
         console.log("Opción no válida");
     }
   } while (opcion !== "4");
 }
-atenderCaja();
+
+function iniciarCafeteria() {
+  if (abrirTurnoCaja()) {
+    atenderCaja();
+  }
+}
+
+iniciarCafeteria();
